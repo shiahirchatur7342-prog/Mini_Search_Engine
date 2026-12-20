@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Search Engine</title>
+
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: Arial;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        input {
+            padding: 12px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        a {
+            color: green;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Mini Search Engine</h1>
+
+    <p>Search Your Favourite Website</p>
+
+    <form method="POST">
+
+        <input type="text"
+               name="search"
+               placeholder="Enter website name..."
+               required>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    {% if result %}
+
+        <h2>Website Found!</h2>
+
+        <a href="{{ result }}" target="_blank">
+            {{ search }}
+        </a>
+
+    {% elif search %}
+
+        <h2>Website Not Found!</h2>
+
+    {% endif %}
+
+</body>
+</html>
