@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NOVA - Website Crawler</title>
+
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: Arial;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        input {
+            padding: 12px;
+            width: 300px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #2563eb;
+            display: block;
+            margin-top: 20px;
+        }
+
+        .message {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>NOVA Crawler</h1>
+
+    <p>Enter a website URL to crawl</p>
+
+    <form method="POST">
+
+        <input
+            type="url"
+            name="url"
+            placeholder="https://example.com"
+            required
+        >
+
+        <button type="submit">Crawl Website</button>
+
+    </form>
+
+    {% if message %}
+        <div class="message">
+            <h3>{{ message }}</h3>
+        </div>
+    {% endif %}
+
+    <a href="/">Back to Home</a>
+    <a href="/documents">View Stored Documents</a>
+
+</body>
+</html>
