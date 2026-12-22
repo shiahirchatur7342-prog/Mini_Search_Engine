@@ -1,7 +1,8 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request
 from crawler import fetch_page
 from extractor import extract_content
 from document_store import DocumentStore
+from query_processor import process_query
 from urllib.parse import urlparse
 import socket
 import ipaddress
@@ -45,22 +46,47 @@ def is_safe_url(url):
         return False
 
 
+# HOME PAGE - SEARCH QUERY PROCESSING
+
 @app.route("/", methods=["GET", "POST"])
 def home():
 
     result = None
     search = ""
+    message = ""
 
     if request.method == "POST":
-        search = request.form.get("search", "").lower().strip()
-        result = websites.get(search)
+
+        search = request.form.get("search", "")
+
+        # Step 1: Process Query
+        processed = process_query(search)
+
+        if processed["valid"]:
+
+            # Step 2: Get Processed Query
+            query = processed["processed_query"]
+
+            # Step 3: Search Website
+            result = websites.get(query)
+
+            if result:
+                message = "Website Found!"
+            else:
+                message = "Website Not Found!"
+
+        else:
+            message = processed["message"]
 
     return render_template(
         "index.html",
         result=result,
-        search=search
+        search=search,
+        message=message
     )
 
+
+# WEB CRAWLER
 
 @app.route("/crawl", methods=["GET", "POST"])
 def crawl():
@@ -93,6 +119,8 @@ def crawl():
     return render_template("crawl.html", message=message)
 
 
+# VIEW STORED DOCUMENTS
+
 @app.route("/documents")
 def documents():
 
@@ -104,6 +132,8 @@ def documents():
         message=""
     )
 
+
+# DELETE DOCUMENT
 
 @app.route("/delete/<document_id>", methods=["POST"])
 def delete_document(document_id):
